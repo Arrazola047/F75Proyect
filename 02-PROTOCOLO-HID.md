@@ -76,7 +76,7 @@ Una de las funciones más llamativas del F75 MAX es su pantalla TFT a color:
   2. Redimensionar con recorte centrado (*cover*) o ajuste (*contain*) a `128×128`.
   3. Convertir cada píxel RGB888 a `u16` en `RGB565` (cuidando *endianness*: big-endian vs little-endian según el firmware).
   4. Dividir los datos en bloques (*chunks*, típicamente de 4 KB o paquetes HID de 64 bytes según el canal) y enviar la secuencia de confirmación (*commit*).
-- **Reloj y fecha:** el teclado mantiene la hora internamente, pero suele perderla si se queda sin batería; un comando rápido `f75 screen sync-time` enviará la hora local actual de Windows usando el crate `chrono`.
+- **Reloj y fecha:** el teclado mantiene la hora internamente, pero suele perderla si se queda sin batería; un comando rápido `f75 screen sync-time` enviará la hora local actual del sistema usando el crate `chrono`.
 
 ---
 
@@ -87,14 +87,14 @@ Para evitar cualquier problema o bloqueo temporal del teclado durante el desarro
 1. **Empezar siempre con comandos de solo lectura:** enumeración HID, versión de firmware y nivel de batería.
 2. **Nunca enviar comandos desconocidos de actualización de firmware (OTA/bootloader).** Nuestro proyecto **NO** implementará flasheo de firmware.
 3. **Probar primero por cable USB:** la comunicación es más estable y evita pérdida de paquetes al subir imágenes a la pantalla TFT.
-4. **Cerrar el software oficial de AULA:** en Windows, tener el driver oficial abierto en segundo plano (bandeja del sistema) puede bloquear o interceptar paquetes HID.
+4. **Permisos HID en Linux (`uaccess` / `udev`):** asegúrate de tener acceso de lectura/escritura sobre los nodos `/dev/hidraw*` del teclado y evita abrir la misma interfaz desde dos procesos a la vez.
 5. **Logs en archivo:** registrar todos los paquetes enviados/recibidos en hexadecimal en un archivo (`f75.log`) cuando se ejecute con `--debug-hid`, para depurar sin romper la TUI.
 
 ---
 
 ## 5. Proyectos Open-Source de Referencia
 
-Para consultar detalles exactos de encabezados, *Report IDs* y *checksums* sin tener que hacer ingeniería inversa desde cero con Wireshark/USBPcap:
+Para consultar detalles exactos de encabezados, *Report IDs* y *checksums* sin tener que hacer ingeniería inversa desde cero con Wireshark/`usbmon`:
 
 - **`Chrispsz/f75-max-web-driver`** — Driver WebHID específico para EPOMAKER x AULA F75 Max (RGB, rendimiento, batería, consola de paquetes hex y cargador RGB565 para la pantalla 128×128).
 - **`VitalyArt/Aula-F75-Max-Driver`** — Utilidad nativa multiplataforma orientada al F75 Max.

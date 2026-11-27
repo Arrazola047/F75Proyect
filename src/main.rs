@@ -2,22 +2,17 @@ mod hid;
 
 use anyhow::Result;
 use hid::discovery::{HidInterfaceInfo, find_f75_devices, list_all_devices};
+mod cli;
+use clap::Parser;
+use cli::{Cli, Command};
 
 fn main() -> Result<()> {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    let cli = Cli::parse();
 
-    match args.first().map(String::as_str) {
-        Some("info") | None => {
-            let show_all = args.iter().any(|arg| arg == "--all");
-            run_info(show_all)
-        }
-        Some("--help" | "-h") => {
-            print_usage();
-            Ok(())
-        }
-        Some(other) => {
-            eprintln!("Unknown command: {other}");
-            print_usage();
+    match cli.command {
+        Some(Command::Info {all}) => run_info(all),
+        None => {
+            println!("Starting TUI (mock={})...", cli.mock);
             Ok(())
         }
     }

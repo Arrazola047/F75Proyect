@@ -6,7 +6,7 @@ Aplicación de terminal (**TUI + CLI**) escrita en **Rust** para controlar todos
 
 ## Objetivos del Proyecto
 
-1. **Reemplazar el software oficial** por una herramienta ligera, rápida y agradable que corra directamente en la terminal (Windows Terminal / PowerShell).
+1. **Reemplazar el software oficial** por una herramienta ligera, rápida y agradable que corra directamente en la terminal de **Linux**.
 2. **Aprender Rust con un proyecto real:** aplicar buenas prácticas, tipado fuerte, manejo de errores y arquitectura modular desde cero.
 3. **Soporte dual (TUI + CLI):**
    - Ejecutar `f75` sin argumentos abre la interfaz interactiva en pantalla completa dentro de la terminal.
@@ -21,7 +21,7 @@ Aplicación de terminal (**TUI + CLI**) escrita en **Rust** para controlar todos
 | :--- | :--- | :--- |
 | Lenguaje | **Rust** (Edition 2024) | Seguridad de memoria, rendimiento y aprendizaje |
 | Interfaz TUI | `ratatui` + `crossterm` | Renderizado en terminal, layouts, widgets y eventos de teclado |
-| Comunicación USB | `hidapi` | Lectura/escritura de reportes HID en Windows sin drivers extra |
+| Comunicación USB | `hidapi` | Lectura/escritura de reportes HID en Linux (`hidraw` / `libudev`) sin drivers extra |
 | Procesamiento de imágenes | `image` | Redimensionado (128×128), decodificación de PNG/JPG/GIF y conversión a `RGB565` |
 | Argumentos CLI | `clap` (derive) | Parsing de subcomandos y flags (`f75 --help`) |
 | Manejo de errores | `anyhow` + `thiserror` | Errores tipados en el protocolo y mensajes claros en la app |
@@ -44,7 +44,7 @@ Aplicación de terminal (**TUI + CLI**) escrita en **Rust** para controlar todos
 
 ## Requisitos Previos
 
-- **Windows 10 / 11** con **Windows Terminal** (recomendado para soporte completo de colores TrueColor 24-bit y símbolos Unicode/Nerd Fonts).
+- **Linux (recomendado)** — el proyecto está orientado principalmente a Linux (desarrollado y probado en Manjaro / Arch Linux) con un emulador de terminal que soporte colores TrueColor 24-bit y símbolos Unicode/Nerd Fonts (por ejemplo Kitty, Alacritty, Ghostty o WezTerm).
+- **Dependencias del sistema para HID:** compilador C (`gcc`), `pkg-config`, `libudev` y `hidapi` (y permisos de lectura/escritura en `/dev/hidraw*` mediante `uaccess` o una regla `udev`).
 - **Rustup + Cargo** instalados (`rustc`, `cargo`).
 - **Teclado EPOMAKER x AULA F75 MAX** conectado por cable USB (recomendado durante el desarrollo) o dongle 2.4 GHz.
-- **Software oficial de AULA cerrado** durante el uso de la TUI para evitar conflictos de acceso exclusivo sobre las interfaces HID.

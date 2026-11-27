@@ -72,7 +72,7 @@ El desarrollo está dividido en **6 fases incrementales**. Cada fase entrega alg
 ## Fase 5 — Pulido, Configuración e Instalación Global
 **Objetivo:** Dejar la app lista para uso diario como cualquier herramienta profesional de terminal.
 
-- [ ] Archivo de configuración en `%APPDATA%\f75\config.toml` (tema de colores, perfiles favoritos, carpeta de GIFs).
+- [ ] Archivo de configuración en `~/.config/f75/config.toml` (XDG: tema de colores, perfiles favoritos, carpeta de GIFs).
 - [ ] Temas intercambiables (ej. *Tokyo Night*, *Catppuccin Mocha*, *Gruvbox*).
 - [ ] Manejo elegante de reconexión si desconectas/conectas el cable USB con la TUI abierta.
 - [ ] Compilar e instalar globalmente con `cargo install --path .` para ejecutar `f75` desde cualquier terminal.

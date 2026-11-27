@@ -6,7 +6,7 @@ Como este será tu primer proyecto en Rust, esta guía resume los conceptos exac
 
 ## 1. Comandos de Cargo que usarás todos los días
 
-```powershell
+```bash
 cargo new f75          # Crea un proyecto nuevo (o `cargo init` en carpeta existente)
 cargo check            # Verifica que compile (muy rápido, sin generar binario final)
 cargo run              # Compila y ejecuta el proyecto en modo debug

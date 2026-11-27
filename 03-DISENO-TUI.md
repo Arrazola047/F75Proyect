@@ -1,6 +1,6 @@
 # 03 — Diseño de la Interfaz TUI y Comandos CLI
 
-La interfaz busca sentirse tan fluida, limpia y orientada al teclado como **Neovim / LazyVim**, **lazygit** o **btop**, aprovechando colores TrueColor y bordes redondeados Unicode en Windows Terminal.
+La interfaz busca sentirse tan fluida, limpia y orientada al teclado como **Neovim / LazyVim**, **lazygit** o **btop**, aprovechando colores TrueColor y bordes redondeados Unicode en terminales Linux (Kitty, Alacritty, Ghostty, WezTerm, etc.).
 
 ---
 
@@ -83,13 +83,13 @@ La interfaz busca sentirse tan fluida, limpia y orientada al teclado como **Neov
 
 Además de abrir la TUI al ejecutar `f75`, el mismo binario ofrecerá comandos directos:
 
-```powershell
+```bash
 f75                           # Abre la interfaz TUI completa
 f75 --mock                    # Abre la TUI en modo simulación (sin teclado conectado)
 f75 info                      # Muestra VID/PID, interfaces HID y estado del teclado
 f75 battery                   # Imprime el porcentaje de batería actual
 f75 rgb set --effect breathing --color "#7AA2F7" --brightness 80
 f75 rgb off                   # Apaga la iluminación RGB
-f75 screen sync-time          # Sincroniza la hora actual de Windows en la TFT
-f75 screen upload .\gif.gif   # Convierte y sube una imagen/GIF a la pantalla 128x128
+f75 screen sync-time          # Sincroniza la hora local del sistema en la TFT
+f75 screen upload ./gif.gif   # Convierte y sube una imagen/GIF a la pantalla 128x128
 ```
