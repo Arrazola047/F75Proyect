@@ -1,29 +1,20 @@
 mod hid;
+mod cli;
+mod app;
 
 use anyhow::Result;
 use hid::discovery::{HidInterfaceInfo, find_f75_devices, list_all_devices};
-mod cli;
 use clap::Parser;
 use cli::{Cli, Command};
+
 
 fn main() -> Result<()> {
     let cli = Cli::parse();
 
     match cli.command {
         Some(Command::Info {all}) => run_info(all),
-        None => {
-            println!("Starting TUI (mock={})...", cli.mock);
-            Ok(())
-        }
+        None => app::run(cli.mock),
     }
-}
-
-fn print_usage() {
-    println!("f75 - EPOMAKER x AULA F75 MAX TUI/CLI (Phase 0 HID discovery)");
-    println!();
-    println!("Usage:");
-    println!("  f75 info          List detected AULA F75 MAX HID interfaces");
-    println!("  f75 info --all    List all HID interfaces visible on this system");
 }
 
 fn run_info(show_all: bool) -> Result<()> {
