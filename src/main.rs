@@ -1,11 +1,12 @@
 mod hid;
 mod cli;
 mod app;
+mod ui;
 
 use anyhow::Result;
-use hid::discovery::{HidInterfaceInfo, find_f75_devices, list_all_devices};
 use clap::Parser;
 use cli::{Cli, Command};
+use hid::discovery::{HidInterfaceInfo, find_f75_devices, list_all_devices};
 
 
 fn main() -> Result<()> {
